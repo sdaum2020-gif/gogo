@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>지뢰찾기 - Minesweeper</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>지뢰찾기</h1>
+        
+        <div class="controls">
+            <div class="difficulty">
+                <label>난이도:</label>
+                <button id="easyBtn" class="difficulty-btn active" onclick="setDifficulty('easy')">초급 (9×9)</button>
+                <button id="mediumBtn" class="difficulty-btn" onclick="setDifficulty('medium')">중급 (16×16)</button>
+                <button id="hardBtn" class="difficulty-btn" onclick="setDifficulty('hard')">고급 (30×16)</button>
+            </div>
+            
+        <div class="status-bar">
+            <div class="mine-counter">
+                <span class="icon">💣</span>
+                <span id="mineCount">10</span>
+            </div>
+            <button id="resetBtn" class="reset-btn" onclick="resetGame()">😊</button>
+            <div class="timer">
+                <span class="icon">⏱️</span>
+                <span id="timer">000</span>
+            </div>
+        </div>
+        
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-label">난이도</span>
+                <span id="currentDifficultyName">초급</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">승률</span>
+                <span id="winRate">0%</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">게임</span>
+                <span id="totalGames">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">승리</span>
+                <span id="totalWins">0</span>
+            </div>
+        </div>
+        
+        <div class="all-stats">
+            <h3>📊 난이도별 통계</h3>
+            <div class="stats-grid">
+                <div class="stats-column">
+                    <h4>🟢 초급</h4>
+                    <p>승률: <span id="easyWinRate">0%</span></p>
+                    <p>게임: <span id="easyGames">0</span> / 승리: <span id="easyWins">0</span></p>
+                </div>
+                <div class="stats-column">
+                    <h4>🟡 중급</h4>
+                    <p>승률: <span id="mediumWinRate">0%</span></p>
+                    <p>게임: <span id="mediumGames">0</span> / 승리: <span id="mediumWins">0</span></p>
+                </div>
+                <div class="stats-column">
+                    <h4>🔴 고급</h4>
+                    <p>승률: <span id="hardWinRate">0%</span></p>
+                    <p>게임: <span id="hardGames">0</span> / 승리: <span id="hardWins">0</span></p>
+                </div>
+            </div>
+        </div>
+        </div>
+        
+        <div id="gameBoard" class="game-board"></div>
+        
+        <div class="instructions">
+            <p><strong>조작법:</strong></p>
+            <ul>
+                <li>왼쪽 클릭: 셀 열기</li>
+                <li>오른쪽 클릭: 깃발 꽂기/제거</li>
+                <li>숫자 셀 클릭: 주변 깃발 수가 숫자와 같으면 나머지 셀 자동 열기</li>
+            </ul>
+        </div>
+        
+        <div id="gameMessage" class="game-message hidden">
+            <div id="gameMessageText"></div>
+            <button id="newGameBtn" class="new-game-btn" onclick="resetGame()">🔄 새 게임</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
