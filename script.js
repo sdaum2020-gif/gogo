@@ -211,7 +211,54 @@ function placeMines(excludeRow, excludeCol) {
 
 // 셀 클릭 처리
 function handleClick(row, col) {
-    if (gameOver || flagged[row][col] || revealed[row][col]) return;
+    if (gameOver) return;
+    
+    // 이미 열린 숫자 셀을 클릭하면 주변 자동 열기 (치클릭/코드클릭)
+    if (revealed[row][col]) {
+        // 숫자 셀이 아니면 무시
+        if (board[row][col] <= 0) return;
+        
+        const config = DIFFICULTIES[currentDifficulty];
+        const cell = getCellElement(row, col);
+        const number = parseInt(cell.dataset.number);
+        
+        // 주변 깃발 수 확인
+        let flagsAround = 0;
+        for (let dr = -1; dr <= 1; dr++) {
+            for (let dc = -1; dc <= 1; dc++) {
+                const nr = row + dr;
+                const nc = col + dc;
+                if (nr >= 0 && nr < config.rows && nc >= 0 && nc < config.cols) {
+                    if (flagged[nr][nc]) flagsAround++;
+                }
+            }
+        }
+        
+        // 깃발 수가 숫자와 같으면 나머지 셀 열기
+        if (flagsAround === number) {
+            for (let dr = -1; dr <= 1; dr++) {
+                for (let dc = -1; dc <= 1; dc++) {
+                    const nr = row + dr;
+                    const nc = col + dc;
+                    if (nr >= 0 && nr < config.rows && nc >= 0 && nc < config.cols) {
+                        if (!revealed[nr][nc] && !flagged[nr][nc]) {
+                            if (board[nr][nc] === -1) {
+                                revealMines(nr, nc);
+                                endGame(false);
+                                return;
+                            }
+                            revealCell(nr, nc);
+                        }
+                    }
+                }
+            }
+            checkWin();
+        }
+        return;
+    }
+    
+    // 깃발이 있는 셀은 열 수 없음
+    if (flagged[row][col]) return;
     
     // 첫 클릭이면 지뢰 배치
     if (firstClick) {
